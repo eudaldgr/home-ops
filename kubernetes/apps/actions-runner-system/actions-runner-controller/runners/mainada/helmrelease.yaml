@@ -43,7 +43,7 @@ spec:
               - name: dind-externals
                 mountPath: /home/runner/tmpDir
           - name: dind
-            image: docker:29.10.1-dind@sha256:5d24ae532c4b32bea8fc5714ec34a7db838c9f668d18b6c772b2415196a2cd83
+            image: docker:29.10.1-dind@sha256:788c403e819858c41171119a6fa32ac79431d3ea5b50596a9712a5a7db5a1679
             restartPolicy: Always
             args:
               - dockerd
