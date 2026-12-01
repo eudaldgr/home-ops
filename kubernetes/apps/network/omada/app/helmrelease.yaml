@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://registry-1.docker.io/mbentley/omada-controller-helm
       ref:
-        tag: 1.7.0
+        tag: 1.7.1
   interval: 1h
   timeout: 10m
   values:
