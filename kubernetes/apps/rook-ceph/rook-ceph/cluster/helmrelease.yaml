@@ -18,6 +18,11 @@ spec:
       cephConfig:
         mon:
           mon_cluster_log_level: info
+          # The mon store (~100M) shares /var with containerd; 30% free is meant for a dedicated disk
+          mon_data_avail_warn: "15"
+        osd:
+          # A single slow BlueStore op keeps HEALTH_WARN for 24h by default and blocks tuppr upgrades
+          bluestore_slow_ops_warn_lifetime: "3600"
       cleanupPolicy:
         wipeDevicesFromOtherClusters: true
       crashCollector:
