@@ -2,21 +2,26 @@
 version: v1alpha1
 machine:
   ca:
-    crt: op://kubernetes/talos/MACHINE_CA_CRT
+    crt: {{ certs.os.crt }}
   features:
     apidCheckExtKeyUsage: true
     diskQuotaSupport: true
     rbac: true
-  token: op://kubernetes/talos/MACHINE_TOKEN
+  # talos-logs-relay listens here on the host network.
+  logging:
+    destinations:
+      - endpoint: tcp://127.0.0.1:6050/
+        format: json_lines
+        extraTags:
+          node: {{ node }}
+  token: {{ trustdinfo.token }}
 cluster:
-  ca:
-    crt: op://kubernetes/talos/CLUSTER_CA_CRT
-  clusterName: main
-  controlPlane:
-    endpoint: https://k8s.eudald.gr:6443
-  token: op://kubernetes/talos/CLUSTER_TOKEN
+  token: {{ secrets.bootstraptoken }}
 ---
-# net0 is aliased per node (nodes/<role>/<node>.yaml.j2) by MAC; VLAN 90 is the port's native (PVID) VLAN
+apiVersion: v1alpha1
+kind: HostnameConfig
+hostname: {{ node }}
+---
 apiVersion: v1alpha1
 kind: LinkConfig
 name: net0
@@ -48,6 +53,7 @@ searchDomains:
 hostDNS:
   enabled: true
   forwardKubeDNSToHost: true # Requires Cilium socketLB features
+  logLevel: info
   resolveMemberNames: true
 ---
 apiVersion: v1alpha1
@@ -57,8 +63,8 @@ endpoint: https://discovery.talos.dev/
 ---
 apiVersion: v1alpha1
 kind: DiscoveryIdentityConfig
-clusterID: op://kubernetes/talos/CLUSTER_ID
-clusterSecret: op://kubernetes/talos/CLUSTER_SECRET
+clusterID: {{ cluster.id }}
+clusterSecret: {{ cluster.secret }}
 ---
 apiVersion: v1alpha1
 kind: UnattendedInstallConfig
@@ -98,6 +104,13 @@ device: /dev/watchdog0
 timeout: 5m
 ---
 apiVersion: v1alpha1
+kind: KmsgLogConfig
+name: talos-logs-relay
+url: tcp://127.0.0.1:6050/
+extraTags:
+  node: {{ node }}
+---
+apiVersion: v1alpha1
 kind: KernelModuleConfig
 name: dm_thin_pool
 ---
@@ -113,7 +126,7 @@ name: drbd_transport_tcp
 ---
 apiVersion: v1alpha1
 kind: KernelModuleConfig
-name: nbd
+name: nbd # Stops rook-ceph log spam
 ---
 apiVersion: v1alpha1
 kind: SysctlConfig
@@ -170,6 +183,11 @@ content: |
     device_ownership_from_security_context = true
 ---
 apiVersion: v1alpha1
+kind: KubeClusterConfig
+clusterName: main
+endpoint: https://k8s.eudald.gr:6443
+---
+apiVersion: v1alpha1
 kind: KubeNodeConfig
 nodeIP:
   validSubnets:
@@ -204,3 +222,4 @@ serviceSubnets:
 apiVersion: v1alpha1
 kind: KubePrismConfig
 port: 7445
+readinessCheck: true

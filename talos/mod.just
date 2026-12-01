@@ -25,13 +25,37 @@ reboot-node node:
 [doc('Render Talos config for a node')]
 render-config node:
     schematic="$(just talos schematic-id "{{ node }}")"
+    secrets="$(just talos secrets)"
     role="controlplane"
     if [[ -f "{{ source_directory() }}/nodes/workers/{{ node }}.yaml.j2" ]]; then
         role="workers"
     fi
-    talosctl machineconfig patch <(just template "{{ source_directory() }}/cluster.yaml.j2" -D "schematic=${schematic}") \
-        -p @<(just template "{{ source_directory() }}/${role}.yaml.j2") \
-        -p @<(just template "{{ source_directory() }}/nodes/${role}/{{ node }}.yaml.j2")
+    cluster="$(just template "{{ source_directory() }}/cluster.yaml.j2" - -D "schematic=${schematic}" -D "node={{ node }}" <<<"$secrets")"
+    role_patch="$(just template "{{ source_directory() }}/${role}.yaml.j2" - <<<"$secrets")"
+    node_patch="$(just template "{{ source_directory() }}/nodes/${role}/{{ node }}.yaml.j2")"
+    talosctl machineconfig patch <(printf '%s\n' "$cluster") \
+        -p @<(printf '%s\n' "$role_patch") \
+        -p @<(printf '%s\n' "$node_patch")
+
+[doc('Write a talosconfig from the Talos secrets bundle')]
+gen-talosconfig:
+    secrets="$(just talos secrets)"
+    talosctl gen config main https://k8s.eudald.gr:6443 --with-secrets /dev/stdin \
+        --output-types talosconfig --output "$TALOSCONFIG" --force <<<"$secrets"
+    basename -s .yaml.j2 "{{ source_directory() }}"/nodes/controlplane/*.yaml.j2 | xargs talosctl config endpoint
+    basename -s .yaml.j2 "{{ source_directory() }}"/nodes/*/*.yaml.j2 | xargs talosctl config node
+
+[doc("Validate every node's config with a generated secrets bundle")]
+validate:
+    secrets="$(talosctl gen secrets -o -)"
+    for node in "{{ source_directory() }}"/nodes/*/*.yaml.j2; do
+        role="$(basename "$(dirname "$node")")"
+        cluster="$(minijinja-cli "{{ source_directory() }}/cluster.yaml.j2" - -D schematic=validate -D "node=$(basename "$node" .yaml.j2)" <<<"$secrets")"
+        role_patch="$(minijinja-cli "{{ source_directory() }}/${role}.yaml.j2" - <<<"$secrets")"
+        node_patch="$(minijinja-cli "$node")"
+        talosctl machineconfig patch /dev/stdin -p "$role_patch" -p "$node_patch" <<<"$cluster" |
+            talosctl validate --strict --mode metal --config /dev/stdin
+    done
 
 [confirm('Reset node ' + node + ' [y|N] ?')]
 [doc('Reset a node')]
@@ -68,5 +92,9 @@ schematic-id node="":
     curl -sX POST --data-binary @<(just template "$(just talos schematic-file "{{ node }}")") "https://factory.talos.dev/schematics" | jq -r '.id'
 
 [private]
-machine-image node="":
-    just template "{{ source_directory() }}/cluster.yaml.j2" -D "schematic=$(just talos schematic-id "{{ node }}")" | yq -r -e 'select(.kind == "UnattendedInstallConfig") | .installer.image'
+machine-image node:
+    just talos render-config "{{ node }}" | yq -r -e 'select(.kind == "UnattendedInstallConfig") | .installer.image'
+
+[private]
+secrets:
+    op document get talos-secrets --vault kubernetes
