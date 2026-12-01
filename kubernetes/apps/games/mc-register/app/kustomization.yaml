@@ -5,7 +5,6 @@ kind: Kustomization
 resources:
   - ./helmrelease.yaml
   - ./networkpolicy.yaml
-  - ./ocirepository.yaml
 configMapGenerator:
   - name: mc-register-configmap
     files:
