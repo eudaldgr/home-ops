@@ -15,8 +15,7 @@ spec:
       APP: tautulli
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: tautulli
   targetNamespace: media
   wait: false

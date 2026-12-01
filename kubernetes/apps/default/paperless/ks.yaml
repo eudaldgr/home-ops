@@ -23,8 +23,7 @@ spec:
       SSO_CALLBACK: /accounts/oidc/pocketid/login/callback/
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: paperless
   targetNamespace: default
   wait: false

@@ -23,9 +23,8 @@ spec:
       SSO_LOGO: home-assistant
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: home-assistant
   targetNamespace: home-automation
   wait: false
 ---
@@ -47,8 +46,7 @@ spec:
       KOPIUR_PUID: "1000"
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: home-assistant
   targetNamespace: home-automation
   wait: false

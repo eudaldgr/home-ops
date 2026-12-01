@@ -30,8 +30,7 @@ spec:
       SSO_CALLBACK: /api/auth/callback/custom
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: reactive-resume
   targetNamespace: default
   wait: false

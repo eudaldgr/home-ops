@@ -14,8 +14,7 @@ spec:
   path: ./kubernetes/apps/database/dragonfly-operator/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: dragonfly-operator
   targetNamespace: database
   wait: false

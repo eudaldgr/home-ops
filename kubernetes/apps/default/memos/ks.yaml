@@ -17,8 +17,7 @@ spec:
       SSO_CALLBACK: /auth/callback
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: memos
   targetNamespace: default
   wait: false

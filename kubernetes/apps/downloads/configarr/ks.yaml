@@ -14,8 +14,7 @@ spec:
       APP: configarr
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: configarr
   targetNamespace: downloads
   wait: false

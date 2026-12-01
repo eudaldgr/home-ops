@@ -19,8 +19,7 @@ spec:
       KOPIUR_PUID: "508"
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: omada
   targetNamespace: network
   wait: false

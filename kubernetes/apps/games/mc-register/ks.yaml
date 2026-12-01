@@ -27,8 +27,7 @@ spec:
       SSO_LOGO: minecraft
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: mc-register
   targetNamespace: games
   wait: false

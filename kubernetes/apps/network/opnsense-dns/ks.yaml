@@ -9,8 +9,7 @@ spec:
   path: ./kubernetes/apps/network/opnsense-dns/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: opnsense-dns
   targetNamespace: network
   wait: false

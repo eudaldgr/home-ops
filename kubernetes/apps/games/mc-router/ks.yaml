@@ -9,8 +9,7 @@ spec:
   path: ./kubernetes/apps/games/mc-router/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: mc-router
   targetNamespace: games
   wait: false
