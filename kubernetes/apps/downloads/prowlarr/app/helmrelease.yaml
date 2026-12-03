@@ -15,6 +15,20 @@ spec:
   values:
     controllers:
       prowlarr:
+        type: statefulset
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /prowlarr/data
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -108,9 +122,5 @@ spec:
               - identifier: app
                 port: *port
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /prowlarr/data
       tmp:
         type: emptyDir
