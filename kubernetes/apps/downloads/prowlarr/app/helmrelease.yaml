@@ -16,19 +16,6 @@ spec:
     controllers:
       prowlarr:
         type: statefulset
-        statefulset:
-          podManagementPolicy: Parallel
-          volumeClaimTemplates:
-            - name: config
-              accessMode: ReadWriteOnce
-              size: 5Gi
-              storageClass: ceph-block
-              dataSourceRef:
-                apiGroup: kopiur.home-operations.com
-                kind: Restore
-                name: "{{ .Release.Name }}"
-              globalMounts:
-                - path: /prowlarr/data
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -40,10 +27,9 @@ spec:
               PROWLARR__APP__INSTANCENAME: Prowlarr
               PROWLARR__APP__THEME: dark
               PROWLARR__AUTH__METHOD: External
-              PROWLARR__AUTH__REQUIRED: DisabledForLocalAddresses
+              PROWLARR__AUTH__REQUIRED: Enabled
               PROWLARR__LOG__DBENABLED: "False"
               PROWLARR__LOG__LEVEL: info
-              PROWLARR__SERVER__ALLOWEDHOSTS: "*"
               PROWLARR__SERVER__PORT: &port 80
               PROWLARR__UPDATE__BRANCH: develop
               TZ: Europe/Madrid
@@ -64,14 +50,12 @@ spec:
                   httpGet:
                     path: /ping
                     port: *port
-                  periodSeconds: 10
                   timeoutSeconds: 5
                   failureThreshold: 5
               startup:
                 enabled: true
                 spec:
                   failureThreshold: 30
-                  periodSeconds: 10
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -82,6 +66,19 @@ spec:
                 memory: 512Mi
               limits:
                 memory: 1Gi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /prowlarr/data
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
@@ -96,31 +93,11 @@ spec:
             port: *port
     route:
       app:
-        forceRename: "{{ .Release.Name }}"
         hostnames:
           - "{{ .Release.Name }}.eudald.gr"
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
-      api:
-        annotations:
-          gatus.home-operations.com/enabled: "false"
-        hostnames:
-          - "{{ .Release.Name }}.eudald.gr"
-        parentRefs:
-          - name: envoy-external
-            namespace: network
-        rules:
-          - matches:
-              - path:
-                  type: PathPrefix
-                  value: /api
-              - path:
-                  type: RegularExpression
-                  value: ^/[0-9]+/(api|download)(/.*)?$
-            backendRefs:
-              - identifier: app
-                port: *port
     persistence:
       tmp:
         type: emptyDir
