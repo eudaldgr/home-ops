@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       autobrr:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -23,6 +24,11 @@ spec:
               repository: ghcr.io/autobrr/autobrr
               tag: v1.91.1@sha256:8c63fa0ba732eb33b2e531a84b3de3c99ae88e87c49bf077a6194020667ef92f
             env:
+              AUTOBRR__AUTH_DISABLED: true
+              AUTOBRR__AUTH_DISABLED_ACKNOWLEDGEMENT: I_ACKNOWLEDGE_THIS_IS_A_BAD_IDEA
+              AUTOBRR__AUTH_ALLOWED_PEER_CIDRS: 10.42.0.0/16
+              AUTOBRR__AUTH_ALLOWED_HOSTS: autobrr.downloads.svc.cluster.local
+              AUTOBRR__CORS_ALLOWED_ORIGINS: https://autobrr.eudald.gr
               AUTOBRR__HOST: 0.0.0.0
               AUTOBRR__PORT: &port 80
               AUTOBRR__METRICS_ENABLED: true
@@ -30,19 +36,6 @@ spec:
               AUTOBRR__METRICS_PORT: &metricsPort 9094
               AUTOBRR__CHECK_FOR_UPDATES: false
               AUTOBRR__LOG_LEVEL: INFO
-              AUTOBRR__OIDC_ENABLED: true
-              AUTOBRR__OIDC_ISSUER: https://auth.eudald.gr
-              AUTOBRR__OIDC_CLIENT_ID:
-                valueFrom:
-                  secretKeyRef:
-                    name: "{{ .Release.Name }}-oidc"
-                    key: client-id
-              AUTOBRR__OIDC_CLIENT_SECRET:
-                valueFrom:
-                  secretKeyRef:
-                    name: "{{ .Release.Name }}-oidc"
-                    key: client-secret
-              AUTOBRR__OIDC_REDIRECT_URL: https://{{ .Release.Name }}.eudald.gr/api/auth/oidc/callback
             probes:
               liveness:
                 enabled: true
@@ -57,14 +50,12 @@ spec:
                   httpGet:
                     path: /api/healthz/readiness
                     port: *port
-                  periodSeconds: 10
                   timeoutSeconds: 5
                   failureThreshold: 5
               startup:
                 enabled: true
                 spec:
                   failureThreshold: 30
-                  periodSeconds: 10
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -75,6 +66,17 @@ spec:
                 memory: 128Mi
               limits:
                 memory: 256Mi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
@@ -98,14 +100,8 @@ spec:
         hostnames:
           - "{{ .Release.Name }}.eudald.gr"
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
-        rules:
-          - backendRefs:
-              - identifier: app
-                port: *port
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
       tmp:
         type: emptyDir

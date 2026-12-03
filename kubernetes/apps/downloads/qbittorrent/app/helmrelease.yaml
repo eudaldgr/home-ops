@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       qbittorrent:
+        type: statefulset
         containers:
           app:
             image:
@@ -38,14 +39,12 @@ spec:
                   httpGet:
                     path: /api/v2/app/version
                     port: *port
-                  periodSeconds: 10
                   timeoutSeconds: 5
                   failureThreshold: 5
               startup:
                 enabled: true
                 spec:
                   failureThreshold: 30
-                  periodSeconds: 10
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -56,6 +55,22 @@ spec:
                 memory: 512Mi
               limits:
                 memory: 2Gi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /qbittorrent/etc
+                  subPath: etc
+                - path: /qbittorrent/var
+                  subPath: var
     defaultPodOptions:
       terminationGracePeriodSeconds: 300
       securityContext:
@@ -79,26 +94,18 @@ spec:
         ports:
           bittorrent-tcp:
             port: *torrentPort
-            protocol: TCP
     route:
       app:
         hostnames:
-          - torrent.eudald.gr
+          - "{{ .Release.Name }}.eudald.gr"
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
         rules:
           - backendRefs:
               - identifier: app
                 port: *port
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /qbittorrent/etc
-            subPath: etc
-          - path: /qbittorrent/var
-            subPath: var
       media:
         type: nfs
         server: ds920plus.lan.eudald.gr

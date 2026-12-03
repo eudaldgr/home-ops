@@ -6,18 +6,17 @@ metadata:
   name: qui
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
     - ../../../../components/zeroscaler
-    - ../../../../components/oidc
   interval: 1h
   path: ./kubernetes/apps/downloads/qui/app
   postBuild:
     substitute:
       APP: qui
-      SSO_CALLBACK: /api/auth/oidc/callback
+      KOPIUR_PGID: "1000"
+      KOPIUR_PUID: "1000"
   prune: true
   sourceRef:
     kind: ExternalArtifact
     name: qui
   targetNamespace: downloads
-  wait: false

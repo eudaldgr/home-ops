@@ -6,9 +6,8 @@ metadata:
   name: radarr
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
     - ../../../../components/zeroscaler
-    - ../../../../components/sso
   interval: 1h
   path: ./kubernetes/apps/downloads/radarr/app
   postBuild:
@@ -20,4 +19,3 @@ spec:
     kind: ExternalArtifact
     name: radarr
   targetNamespace: downloads
-  wait: false

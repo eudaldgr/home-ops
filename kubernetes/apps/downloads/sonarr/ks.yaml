@@ -6,9 +6,8 @@ metadata:
   name: sonarr
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
     - ../../../../components/zeroscaler
-    - ../../../../components/sso
   interval: 1h
   path: ./kubernetes/apps/downloads/sonarr/app
   postBuild:
@@ -19,4 +18,3 @@ spec:
     kind: ExternalArtifact
     name: sonarr
   targetNamespace: downloads
-  wait: false

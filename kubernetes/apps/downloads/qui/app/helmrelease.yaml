@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       qui:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -23,20 +24,9 @@ spec:
               repository: ghcr.io/autobrr/qui
               tag: v1.36.1@sha256:83399374ea680d2c2790b4552c2a2c732837611710bcb5e4f7b63d79cfcae416
             env:
-              QUI__OIDC_ENABLED: true
-              QUI__OIDC_ISSUER: https://auth.eudald.gr
-              QUI__OIDC_CLIENT_ID:
-                valueFrom:
-                  secretKeyRef:
-                    name: "{{ .Release.Name }}-oidc"
-                    key: client-id
-              QUI__OIDC_CLIENT_SECRET:
-                valueFrom:
-                  secretKeyRef:
-                    name: "{{ .Release.Name }}-oidc"
-                    key: client-secret
-              QUI__OIDC_REDIRECT_URL: https://{{ .Release.Name }}.eudald.gr/api/auth/oidc/callback
-              QUI__OIDC_DISABLE_BUILT_IN_LOGIN: true
+              QUI__AUTH_DISABLED: true
+              QUI__I_ACKNOWLEDGE_THIS_IS_A_BAD_IDEA: true
+              QUI__AUTH_DISABLED_ALLOWED_CIDRS: 0.0.0.0/0
               QUI__HOST: 0.0.0.0
               QUI__PORT: &port 80
               QUI__METRICS_ENABLED: true
@@ -60,30 +50,39 @@ spec:
                   httpGet:
                     path: /health
                     port: *port
-                  periodSeconds: 10
                   timeoutSeconds: 5
                   failureThreshold: 5
               startup:
                 enabled: true
                 spec:
                   failureThreshold: 30
-                  periodSeconds: 10
-            securityContext:
-              allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: true
-              capabilities: { drop: ["ALL"] }
             resources:
               requests:
                 cpu: 10m
                 memory: 256Mi
               limits:
                 memory: 2Gi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
-        runAsUser: 65532
-        runAsGroup: 65532
-        fsGroup: 65532
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
     service:
       app:
@@ -101,20 +100,12 @@ spec:
         hostnames:
           - "{{ .Release.Name }}.eudald.gr"
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
-        rules:
-          - backendRefs:
-              - identifier: app
-                port: *port
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
       media:
         type: nfs
         server: ds920plus.lan.eudald.gr
         path: /volume1/data/torrents
         globalMounts:
           - path: /data/torrents
-      tmp:
-        type: emptyDir

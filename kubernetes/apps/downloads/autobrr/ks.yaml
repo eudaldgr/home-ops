@@ -6,9 +6,8 @@ metadata:
   name: autobrr
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
     - ../../../../components/zeroscaler
-    - ../../../../components/oidc
   interval: 1h
   path: ./kubernetes/apps/downloads/autobrr/app
   postBuild:
@@ -16,10 +15,8 @@ spec:
       APP: autobrr
       KOPIUR_PGID: "1000"
       KOPIUR_PUID: "1000"
-      SSO_CALLBACK: /api/auth/oidc/callback
   prune: true
   sourceRef:
     kind: ExternalArtifact
     name: autobrr
   targetNamespace: downloads
-  wait: false

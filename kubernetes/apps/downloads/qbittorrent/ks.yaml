@@ -6,18 +6,15 @@ metadata:
   name: qbittorrent
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
     - ../../../../components/zeroscaler
-    - ../../../../components/sso
   interval: 1h
   path: ./kubernetes/apps/downloads/qbittorrent/app
   postBuild:
     substitute:
       APP: qbittorrent
-      SSO_APP: torrent
   prune: true
   sourceRef:
     kind: ExternalArtifact
     name: qbittorrent
   targetNamespace: downloads
-  wait: false
