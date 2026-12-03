@@ -1,0 +1,34 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kopiur.home-operations.com/snapshotpolicy_v1alpha1.json
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: ${APP}
+spec:
+  compression:
+    compressor: zstd
+  mover:
+    cache:
+      capacity: ${KOPIUR_CAPACITY:=5Gi}
+      mode: Persistent
+      storageClassName: miroir-slow
+    securityContext:
+      runAsUser: ${KOPIUR_PUID:=65532}
+      runAsGroup: ${KOPIUR_PGID:=65532}
+  repository:
+    kind: ClusterRepository
+    name: ds920plus
+  retention:
+    keepLatest: 3
+    keepHourly: 24
+    keepDaily: 7
+    keepWeekly: 4
+  sources:
+    - pvc:
+        name: ${KOPIUR_CLAIM:=config}-${APP}-0
+      sourcePathOverride: /pvc/${APP}
+  verification:
+    quick:
+      schedule:
+        cron: H 3 * * *
+  volumeSnapshotClassName: ${KOPIUR_SNAPSHOTCLASS:=csi-ceph-blockpool}
