@@ -20,7 +20,7 @@ spec:
           app:
             image:
               repository: ghcr.io/eudaldgr-labs/qbittorrent
-              tag: 5.3.0-r1@sha256:7f717d269846283d6915f3488c4d53153067118612152b17e53126107063353a
+              tag: 5.3.1-r1@sha256:406d0e4ec03ecb4f010adc6e61bdba2344527767ac3a49b346d5b7d72ccd5ea0
             env:
               TZ: Europe/Madrid
               QBT_WEBUI_PORT: &port 80
