@@ -2,7 +2,7 @@
 name: doco-cd-updater
 services:
   app:
-    image: ghcr.io/kimdre/doco-cd:0.131.0@sha256:33761af0adb58696bf7892604a4a319cee6164aa5cb17e5b4b4f5c8cb248a603
+    image: ghcr.io/kimdre/doco-cd:0.140.0@sha256:4c58275c9d9e6f4afd76e7613751eff40698c9dd180fbfb1353f000b074254ce
     container_name: doco-cd-updater
     environment:
       DEPLOY_CONFIG_BASE_DIR: ./docker/ds920plus
