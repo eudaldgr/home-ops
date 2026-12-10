@@ -27,7 +27,7 @@ spec:
           app:
             image:
               repository: ghcr.io/eudaldgr-labs/configarr
-              tag: 1.38.0-r0@sha256:06bcbb9351ee9066bee3e60ba7d223cffaf7afad22a2d017d72ea478e22e1749
+              tag: 1.41.1-r0@sha256:e4f85b0fec127bb100d287b88fe169caec575c5b472ae2b2fca04cc16dbbc4be
             env:
               TZ: Europe/Madrid
             envFrom:
