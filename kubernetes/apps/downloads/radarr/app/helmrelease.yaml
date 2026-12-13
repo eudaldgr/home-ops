@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: ghcr.io/eudaldgr-labs/radarr
-              tag: 7.0.3.10918-r0@sha256:4856d37e564e9284dd7edaf28510c4375875931ba64ae97c21cc333b3a933129
+              tag: 7.0.3.10918-r0@sha256:bcbe420c08a4134094fe4f780b989f29789d6828f86bc69ea86fab5886223c42
             env:
               RADARR__APP__INSTANCENAME: Radarr
               RADARR__APP__THEME: dark
