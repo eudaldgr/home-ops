@@ -33,7 +33,7 @@ services:
       - 9002:3903
     restart: unless-stopped
   webui:
-    image: ghcr.io/eudaldgr-labs/garage-webui:1.1.0-r0@sha256:1fedd811fb344af61693afb93d2433faccfcce559b5fc02a3de23f82e87598d0
+    image: ghcr.io/eudaldgr-labs/garage-webui:1.1.0-r0@sha256:e1103da070888e64bba815e3e3d68fb9a21b7a6d5b0f73823a9868c56cd50e74
     container_name: garage_webui_1
     depends_on:
       app:
