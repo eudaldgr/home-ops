@@ -9,7 +9,7 @@ secrets:
     file: /opt/doco-cd/webhook_secret
 services:
   app:
-    image: ghcr.io/kimdre/doco-cd:0.131.0@sha256:33761af0adb58696bf7892604a4a319cee6164aa5cb17e5b4b4f5c8cb248a603
+    image: ghcr.io/kimdre/doco-cd:0.142.0@sha256:ac8bcb185d163290f3f53d6819e0f5393b93a1b3fe269dca1f30e881d4567ba9
     container_name: doco-cd
     environment:
       API_SECRET_FILE: /run/secrets/api_secret
