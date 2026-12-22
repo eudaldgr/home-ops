@@ -64,12 +64,14 @@ spec:
                 https://ci.ender.zone/job/EssentialsX/1832/artifact/jars/EssentialsXSpawn-2.22.1-dev+27-e70bdb8.jar
                 https://github.com/MilkBowl/Vault/releases/download/1.7.3/Vault.jar
                 https://github.com/AuthMe/AuthMeReloaded/releases/download/6.0.1/AuthMe-6.0.1-Paper.jar
+              # viaversion: the latest Geyser speaks a newer Java version than this server
               MODRINTH_PROJECTS: |-
                 fastasyncworldedit
                 luckperms
                 multiverse-core
                 multiverse-signportals
                 packetevents
+                viaversion
             probes:
               liveness:
                 enabled: true
