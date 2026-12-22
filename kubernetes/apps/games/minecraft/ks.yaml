@@ -6,7 +6,7 @@ metadata:
   name: minecraft-fc
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
   interval: 1h
   path: ./kubernetes/apps/games/minecraft/fc
   postBuild:

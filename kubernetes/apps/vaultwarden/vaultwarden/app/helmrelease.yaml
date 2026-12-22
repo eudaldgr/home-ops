@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       vaultwarden:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -67,6 +68,19 @@ spec:
               limits:
                 cpu: 1000m
                 memory: 512Mi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 10Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /vaultwarden/var
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
@@ -108,8 +122,3 @@ spec:
           - backendRefs:
               - identifier: app
                 port: *port
-    persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /vaultwarden/var
