@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       paperless:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         # No pod securityContext: the image starts as root to install the extra OCR
@@ -75,6 +76,19 @@ spec:
                 memory: 512Mi
               limits:
                 memory: 4Gi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 10Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /data
     service:
       app:
         ports:
@@ -88,8 +102,3 @@ spec:
         parentRefs:
           - name: envoy-external
             namespace: network
-    persistence:
-      data:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /data

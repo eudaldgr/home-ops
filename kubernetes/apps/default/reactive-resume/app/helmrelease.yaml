@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       reactive-resume:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -83,6 +84,19 @@ spec:
                 memory: 256Mi
               limits:
                 memory: 1Gi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 2Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /app/data
     defaultPodOptions:
       # The image drops to `node` itself when started as root; running as 1000 skips that
       securityContext:
@@ -106,9 +120,5 @@ spec:
           - name: envoy-external
             namespace: network
     persistence:
-      data:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /app/data
       tmp:
         type: emptyDir

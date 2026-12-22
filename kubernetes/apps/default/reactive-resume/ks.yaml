@@ -6,7 +6,7 @@ metadata:
   name: reactive-resume
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
     - ../../../../components/cnpg/pg18
     - ../../../../components/oidc
   dependsOn:
