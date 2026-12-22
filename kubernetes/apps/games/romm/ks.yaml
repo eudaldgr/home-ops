@@ -21,6 +21,7 @@ spec:
     substitute:
       APP: romm
       CNPG_CAPACITY: 2Gi
+      CONTROLLER: Deployment
       KOPIUR_CAPACITY: 10Gi
       SSO_CALLBACK: /api/oauth/openid
   prune: true

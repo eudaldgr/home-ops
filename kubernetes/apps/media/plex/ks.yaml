@@ -13,6 +13,7 @@ spec:
   postBuild:
     substitute:
       APP: plex
+      CONTROLLER: Deployment
       KOPIUR_CAPACITY: 50Gi
   prune: true
   sourceRef:

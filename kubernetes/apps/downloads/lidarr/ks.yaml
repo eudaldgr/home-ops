@@ -14,6 +14,7 @@ spec:
   postBuild:
     substitute:
       APP: lidarr
+      CONTROLLER: Deployment
   prune: true
   sourceRef:
     kind: ExternalArtifact
