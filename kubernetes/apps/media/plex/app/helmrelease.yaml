@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       plex:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -60,6 +61,19 @@ spec:
                 memory: 128Mi
               limits:
                 memory: 16Gi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 50Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /plex/etc
     defaultPodOptions:
       resourceClaims:
         - name: gpu
@@ -107,10 +121,6 @@ spec:
               - identifier: app
                 port: *port
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /plex/etc
       media:
         type: nfs
         server: ds920plus.lan.eudald.gr

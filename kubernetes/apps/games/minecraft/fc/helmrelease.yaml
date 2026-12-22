@@ -104,6 +104,19 @@ spec:
                 memory: 4Gi
               limits:
                 memory: 6Gi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 10Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /data
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
@@ -135,10 +148,6 @@ spec:
             port: 19132
             protocol: UDP
     persistence:
-      data:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /data
       config-files:
         type: configMap
         name: minecraft-fc-configmap

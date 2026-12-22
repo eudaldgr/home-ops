@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       romm:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -123,6 +124,22 @@ spec:
                 memory: 1Gi
               limits:
                 memory: 4Gi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 10Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              # config/, assets/ (saves, states, screenshots) and resources/ (covers, metadata)
+              globalMounts:
+                - path: /romm
+                - path: /redis-data
+                  subPath: redis-data
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
@@ -145,20 +162,13 @@ spec:
           - name: envoy-external
             namespace: network
     persistence:
-      # config/, assets/ (saves, states, screenshots) and resources/ (covers, metadata)
-      config:
+      config-file:
         type: configMap
         name: romm-config
         globalMounts:
           - path: /romm/config/config.yml
             subPath: config.yml
             readOnly: true
-      data:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /romm
-          - path: /redis-data
-            subPath: redis-data
       library:
         type: nfs
         server: ds920plus.lan.eudald.gr
