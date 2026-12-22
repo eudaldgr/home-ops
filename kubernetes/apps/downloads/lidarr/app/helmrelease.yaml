@@ -15,6 +15,7 @@ spec:
   values:
     controllers:
       lidarr:
+        type: statefulset
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -71,6 +72,19 @@ spec:
                 memory: 512Mi
               limits:
                 memory: 4Gi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /lidarr/data
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
@@ -111,10 +125,6 @@ spec:
               - identifier: app
                 port: *port
     persistence:
-      config:
-        existingClaim: "{{ .Release.Name }}"
-        globalMounts:
-          - path: /lidarr/data
       media:
         type: nfs
         server: ds920plus.lan.eudald.gr

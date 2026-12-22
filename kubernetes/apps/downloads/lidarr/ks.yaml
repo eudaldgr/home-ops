@@ -6,7 +6,7 @@ metadata:
   name: lidarr
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
     - ../../../../components/zeroscaler
     - ../../../../components/sso
   interval: 1h
@@ -14,7 +14,6 @@ spec:
   postBuild:
     substitute:
       APP: lidarr
-      CONTROLLER: Deployment
   prune: true
   sourceRef:
     kind: ExternalArtifact
