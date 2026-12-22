@@ -27,6 +27,10 @@ spec:
     - pvc:
         name: ${KOPIUR_CLAIM:=config}-${APP}-0
       sourcePathOverride: /pvc/${APP}
+  # Read files again even when size and mtime did not change: a file caught half-written
+  # by the volume snapshot would otherwise stay broken in every later backup
+  upload:
+    forceHashPercent: ${KOPIUR_FORCE_HASH_PERCENT:=100}
   verification:
     quick:
       schedule:
