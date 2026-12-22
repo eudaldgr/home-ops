@@ -7,7 +7,6 @@ metadata:
 spec:
   components:
     - ../../../../components/kopiur/backup
-    - ../../../../components/zeroscaler
     - ../../../../components/sso
   interval: 1h
   path: ./kubernetes/apps/media/maintainerr/app
