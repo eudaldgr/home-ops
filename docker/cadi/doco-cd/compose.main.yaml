@@ -3,8 +3,6 @@ name: doco-cd
 secrets:
   1pw_token:
     file: /opt/doco-cd/1pw_token
-  api_secret:
-    file: /opt/doco-cd/api_secret
   webhook_secret:
     file: /opt/doco-cd/webhook_secret
 services:
@@ -12,7 +10,6 @@ services:
     image: ghcr.io/kimdre/doco-cd:0.131.0@sha256:33761af0adb58696bf7892604a4a319cee6164aa5cb17e5b4b4f5c8cb248a603
     container_name: doco-cd
     environment:
-      API_SECRET_FILE: /run/secrets/api_secret
       DEPLOY_CONFIG_BASE_DIR: ./docker/cadi/
       HTTP_PORT: 8880
       LOG_LEVEL: info
@@ -35,7 +32,6 @@ services:
       retries: 3
     secrets:
       - 1pw_token
-      - api_secret
       - webhook_secret
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock

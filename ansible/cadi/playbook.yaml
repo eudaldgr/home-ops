@@ -33,7 +33,6 @@
       no_log: true
       loop:
         - { key: docker/cadi/DOCOCD_OP_TOKEN, var: dococd_op_token }
-        - { key: docker/cadi/DOCOCD_API_SECRET, var: dococd_api_secret }
         - { key: docker/cadi/DOCOCD_WEBHOOK_SECRET, var: dococd_webhook_secret }
         - { key: docker/cadi/CROWDSEC_API_KEY, var: crowdsec_api_key }
       register: secrets_raw
@@ -211,8 +210,6 @@
           loop:
             - name: 1pw_token
               content: "{{ dococd_op_token }}"
-            - name: api_secret
-              content: "{{ dococd_api_secret }}"
             - name: webhook_secret
               content: "{{ dococd_webhook_secret }}"
 
