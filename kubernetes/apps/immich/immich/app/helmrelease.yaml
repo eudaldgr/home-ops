@@ -26,12 +26,12 @@ spec:
           app:
             image:
               repository: ghcr.io/immich-app/immich-server
-              tag: v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
+              tag: v4.0.1@sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907
             env:
               TZ: Europe/Madrid
               IMMICH_PORT: &port 2283
               IMMICH_MEDIA_LOCATION: /data
-              IMMICH_MACHINE_LEARNING_URL: http://immich-machine-learning:3003
+              IMMICH_CONFIG_MACHINE_LEARNING_URLS: http://immich-machine-learning:3003
               REDIS_HOSTNAME: immich-dragonfly
               DB_URL:
                 valueFrom:
@@ -81,7 +81,7 @@ spec:
           app:
             image:
               repository: ghcr.io/immich-app/immich-machine-learning
-              tag: v3.4.3-openvino@sha256:6f28fddebf819cd1f3e205773789459a622fdfdb2e3d0a76677c7fc26ba1d62e
+              tag: v4.0.1-openvino@sha256:c2134c95f5c721825a799852f27be7399bbb3fe84744425dc24ee9c998017ff4
             env:
               TZ: Europe/Madrid
               MACHINE_LEARNING_MODEL_TTL: 0
@@ -159,6 +159,8 @@ spec:
         advancedMounts:
           immich:
             app:
+              - path: /cache
+                subPath: cache
               - path: /usr/src/app/.reverse-geocoding-dump
                 subPath: geocoding
               - path: /usr/src/app/.transformers_cache
