@@ -23,6 +23,6 @@ lefthook = "2.3.3"
 node = "26.15.1"
 "github:oxc-project/oxc" = { version = "0.84.0", version_prefix = "oxfmt_v", matching_regex = "^oxfmt-", rename_exe = "oxfmt" }
 shellcheck = "0.12.0"
-talos = "1.15.0-beta.1"
+talos = "1.15.0"
 yq = "4.55.1"
 zizmor = "1.33.1"
