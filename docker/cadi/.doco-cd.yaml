@@ -26,16 +26,3 @@ webhook_filter: ^refs/heads/main$
 reconciliation:
   enabled: true
   interval: 3600
----
-name: doco-cd-updater
-working_dir: ./docker/cadi/doco-cd
-compose_files:
-  - compose.updater.yaml
-force_recreate: false
-webhook_filter: ^refs/heads/main$
-reconciliation:
-  enabled: true
-  interval: 3600
-destroy:
-  enabled: true
-  remove_images: false
