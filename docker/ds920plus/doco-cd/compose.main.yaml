@@ -17,6 +17,7 @@ services:
           interval: 3600
       SECRET_PROVIDER: 1password
       SECRET_PROVIDER_ACCESS_TOKEN_FILE: /run/secrets/1pw_token
+      SELF_UPDATE_ENABLED: "true"
       TZ: Europe/Madrid
     healthcheck:
       test:
@@ -32,6 +33,12 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - data:/data
+      - type: bind
+        source: /volume2/docker/doco-cd
+        target: /volume2/docker/doco-cd
+        read_only: true
+        bind:
+          create_host_path: false
     restart: unless-stopped
 volumes:
   data:
