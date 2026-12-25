@@ -1,0 +1,12 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+# New database: add ./initdb too, and remove it after the first backup.
+# Major upgrade: add the major to the postgresql-minimal catalog, take a backup, change CNPG_MAJOR in the app, take a backup again.
+resources:
+  - ./cluster.yaml
+  - ./externalsecret.yaml
+  - ./objectstore.yaml
+  - ./podmonitor.yaml
+  - ./scheduledbackup.yaml
