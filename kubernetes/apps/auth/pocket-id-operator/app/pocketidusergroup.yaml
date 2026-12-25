@@ -55,6 +55,8 @@ spec:
   users:
     usernames:
       - eudaldgr
+    userIDs:
+      - e85e261d-ee71-494a-847f-78102c961487
   allowedOIDCClients:
     - name: actual
       namespace: default
