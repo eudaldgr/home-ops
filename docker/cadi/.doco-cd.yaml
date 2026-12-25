@@ -20,7 +20,7 @@ name: doco-cd-updater
 working_dir: ./docker/cadi/doco-cd
 compose_files:
   - compose.updater.yaml
-force_recreate: true
+force_recreate: false
 reconciliation:
   enabled: true
   interval: 3600
