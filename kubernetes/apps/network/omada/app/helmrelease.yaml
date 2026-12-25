@@ -10,9 +10,9 @@ spec:
     spec:
       url: oci://registry-1.docker.io/mbentley/omada-controller-helm
       ref:
-        tag: 1.7.1
+        tag: 1.9.0
   interval: 1h
-  timeout: 10m
+  timeout: 20m
   values:
     fullnameOverride: omada
     image:
@@ -55,14 +55,14 @@ spec:
         memory: 3Gi
     startupProbe:
       httpGet:
-        path: /login
+        path: /api/info
         port: manage-https
         scheme: HTTPS
       failureThreshold: 60
       periodSeconds: 30
     readinessProbe:
       httpGet:
-        path: /login
+        path: /api/info
         port: manage-https
         scheme: HTTPS
       initialDelaySeconds: 60
