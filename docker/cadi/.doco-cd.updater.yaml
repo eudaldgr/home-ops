@@ -1,9 +1,0 @@
----
-name: doco-cd
-working_dir: ./docker/cadi/doco-cd
-force_recreate: false
-reconciliation:
-  enabled: true
-  interval: 3600
-compose_files:
-  - compose.main.yaml
