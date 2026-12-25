@@ -10,12 +10,9 @@ spec:
     spec:
       url: oci://ghcr.io/aclerici38/charts/pocket-id-operator
       ref:
-        tag: 0.16.3
+        tag: 1.2.0
   interval: 1h
   values:
-    # Deprecated top-level instance (defaults to enabled) — configured under pocket-id-instance instead
-    instance:
-      enabled: false
     metrics:
       enabled: true
       serviceMonitor:
@@ -65,12 +62,11 @@ spec:
           analyticsDisabled: true
           versionCheckDisabled: true
           timezone: Europe/Madrid
+          uiConfigDisabled: true
           ui:
             appName: Pocket ID
             sessionDuration: 1440
             homePageUrl: /settings/apps
-            accentColor: default
-            disableAnimations: false
           userManagement:
             allowUserSignups: withToken
             allowOwnAccountEdit: true
@@ -81,11 +77,9 @@ spec:
             allowSyncedPasskeys: true
             authenticatorAttachment: any
           emailNotifications:
-            loginNotification: true
-            oneTimeAccessAsAdmin: true
-            oneTimeAccessAsUnauthenticated: true
-            apiKeyExpiration: true
-            verification: true
+            loginCodes: enabled
+            loginCodesForAdmins: true
+            verificationMode: optional
           smtp:
             host: smtp-relay.default.svc.cluster.local
             port: 25
