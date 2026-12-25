@@ -12,12 +12,14 @@ spec:
   # Created by the operator as superuser, so immich itself runs without superuser
   extensions:
     # Immich cannot update extensions owned by the superuser, so the operator does it.
-    # Keep both versions in step with the images in components/cnpg/pg19-vchord.
+    # Keep both versions in step with the images in the postgresql-minimal catalog.
     - name: vector
       ensure: present
+      # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/pgvector
       version: "1.0.0"
     - name: vchord
       ensure: present
+      # renovate: datasource=docker depName=ghcr.io/pgsty/cnpg/vchord
       version: "1.5.0"
     - name: cube
       ensure: present

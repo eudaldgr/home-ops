@@ -13,4 +13,4 @@ spec:
   pluginConfiguration:
     name: barman-cloud.cloudnative-pg.io
   # NOTE: CNPG cron has SIX fields -- the leading field is seconds, not minutes.
-  schedule: ${CNPG_BACKUP_SCHEDULE:="0 0 2 * * *"}
+  schedule: "0 0 2 * * *"

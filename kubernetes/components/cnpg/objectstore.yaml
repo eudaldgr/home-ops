@@ -5,11 +5,8 @@ metadata:
   name: ${APP}-postgres
 spec:
   configuration:
-    # NOTE: serverName must NOT be set here. The CRD enforces !has(self.serverName)
-    # and tells you to use the serverName plugin parameter on the Cluster instead,
-    # which is what gives every database its own prefix inside the shared bucket.
-    destinationPath: s3://${CNPG_BUCKET:=cnpg}/
-    endpointURL: ${CNPG_ENDPOINT:=http://ds920plus.lan.eudald.gr:9000}
+    destinationPath: s3://cnpg/
+    endpointURL: http://ds920plus.lan.eudald.gr:9000
     s3Credentials:
       accessKeyId:
         name: ${APP}-postgres-objectstore-secret
@@ -21,9 +18,9 @@ spec:
         name: ${APP}-postgres-objectstore-secret
         key: AWS_REGION
     data:
-      compression: gzip
+      compression: zstd
     wal:
-      compression: gzip
+      compression: zstd
       maxParallel: 2
   instanceSidecarConfiguration:
     resources:
@@ -31,4 +28,4 @@ spec:
         cpu: 10m
       limits:
         memory: 256Mi
-  retentionPolicy: ${CNPG_RETENTION:=30d}
+  retentionPolicy: 30d

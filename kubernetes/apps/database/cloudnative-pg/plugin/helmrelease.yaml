@@ -15,6 +15,7 @@ spec:
   values:
     crds:
       create: true
+    replicaCount: 2
     resources:
       requests:
         cpu: 10m
