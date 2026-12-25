@@ -19,6 +19,15 @@ external_secrets:
   GARAGE_RPC_SECRET: op://docker/garage/GARAGE_RPC_SECRET
   GARAGE_ADMIN_TOKEN: op://docker/garage/GARAGE_ADMIN_TOKEN
 ---
+name: doco-cd
+working_dir: ./docker/ds920plus/doco-cd
+compose_files:
+  - compose.main.yaml
+force_recreate: false
+reconciliation:
+  enabled: true
+  interval: 3600
+---
 name: doco-cd-updater
 working_dir: ./docker/ds920plus/doco-cd
 compose_files:
@@ -27,3 +36,6 @@ force_recreate: false
 reconciliation:
   enabled: true
   interval: 3600
+destroy:
+  enabled: true
+  remove_images: false
