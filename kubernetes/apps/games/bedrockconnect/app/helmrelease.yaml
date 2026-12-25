@@ -21,14 +21,16 @@ spec:
           app:
             image:
               repository: docker.io/pugmatt/bedrock-connect
-              tag: 1.71.0@sha256:5ea1ffb1110789c9a804f6dc37d8ab2e5e6ab31e8d0d7de5fdf8bf148c044b94
+              tag: 1.73.0@sha256:00356b2b9c65420ba730a87fc6a8f5deae210b0d020d3b7eb29548e168a9db0d
             env:
               TZ: Europe/Madrid
+              BC_ADVERTISE_ADDRESSES: 10.1.42.158
               BC_CUSTOM_SERVERS: /data/custom_servers.json
               BC_DB_TYPE: none
               BC_FEATURED_SERVERS: false
               # Players are authenticated by Geyser + Floodgate on the game server
               BC_NOVERIFYUSERS: true
+              BC_STUN_DISCOVERY: false
               BC_USER_SERVERS: true
             probes:
               liveness:
@@ -62,6 +64,9 @@ spec:
           bedrock:
             port: 19132
             protocol: UDP
+          signaling:
+            port: 19132
+            protocol: TCP
     persistence:
       config:
         type: configMap
@@ -70,6 +75,10 @@ spec:
           - path: /data/custom_servers.json
             subPath: custom_servers.json
             readOnly: true
+      nethernet:
+        type: emptyDir
+        globalMounts:
+          - path: /docker/brc/nethernet
       players:
         type: emptyDir
         globalMounts:
