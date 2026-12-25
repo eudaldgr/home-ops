@@ -79,6 +79,11 @@ spec:
                 name: omada
                 annotations:
                   secret.reloader.stakater.com/reload: eudald-gr-tls
+              spec:
+                template:
+                  spec:
+                    # MongoDB needs time to close its files
+                    terminationGracePeriodSeconds: 60
           - patch: |
               apiVersion: v1
               kind: Service
