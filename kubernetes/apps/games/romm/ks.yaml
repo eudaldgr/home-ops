@@ -6,7 +6,7 @@ metadata:
   name: romm
 spec:
   components:
-    - ../../../../components/cnpg/pg18
+    - ../../../../components/cnpg/pg19
     - ../../../../components/kopiur/statefulset
     - ../../../../components/oidc
     - ../../../../components/zeroscaler
