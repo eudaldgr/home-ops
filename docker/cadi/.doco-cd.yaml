@@ -5,6 +5,7 @@ auto_discovery:
   depth: 1
   delete: true
 force_recreate: false
+webhook_filter: ^refs/heads/main$
 reconciliation:
   enabled: true
   interval: 3600
@@ -21,6 +22,7 @@ working_dir: ./docker/cadi/doco-cd
 compose_files:
   - compose.updater.yaml
 force_recreate: false
+webhook_filter: ^refs/heads/main$
 reconciliation:
   enabled: true
   interval: 3600
