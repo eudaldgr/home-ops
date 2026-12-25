@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: ghcr.io/eudaldgr-labs/seerr
-              tag: 3.5.2-r3@sha256:e108e67b40760a05b7f0233a86d7a7bbfd886481849494ec86afd1d3916306a3
+              tag: 3.5.2-r3@sha256:e62b577ef5ef7ee096da27f286c4f5d5d56947b1e23b1d2cd208e1cfd1bed7d7
             env:
               TZ: Europe/Madrid
               LOG_LEVEL: "info"
