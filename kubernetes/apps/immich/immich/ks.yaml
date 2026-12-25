@@ -6,8 +6,8 @@ metadata:
   name: immich
 spec:
   components:
-    - ../../../../components/cnpg/pg18
-    - ../../../../components/cnpg/pg18-vchord
+    - ../../../../components/cnpg/pg19
+    - ../../../../components/cnpg/pg19-vchord
     - ../../../../components/dragonfly
   dependsOn:
     - name: cloudnative-pg-barman-plugin
