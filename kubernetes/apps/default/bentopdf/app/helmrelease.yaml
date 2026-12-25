@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: ghcr.io/eudaldgr-labs/bentopdf
-              tag: 2.8.12-r0@sha256:8260dd2352575f4c4992140dd73571332340a2afe335f25b1ba054343d3b0d74
+              tag: 2.8.12-r0@sha256:ebd32da8803fae0c2518415d2f49eba652d45818826b514fcf41112980adb3e9
             env:
               TZ: Europe/Madrid
             probes:
