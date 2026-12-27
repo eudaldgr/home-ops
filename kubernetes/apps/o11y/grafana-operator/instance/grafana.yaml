@@ -94,7 +94,7 @@ spec:
       hostnames:
         - grafana.eudald.gr
       parentRefs:
-        - name: envoy-external
+        - name: envoy-internal
           namespace: network
   persistentVolumeClaim:
     spec:

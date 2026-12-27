@@ -117,7 +117,7 @@ spec:
         hostnames:
           - resume.eudald.gr
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
     persistence:
       tmp:
