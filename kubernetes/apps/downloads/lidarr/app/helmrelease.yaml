@@ -103,7 +103,7 @@ spec:
         hostnames:
           - "{{ .Release.Name }}.eudald.gr"
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
       api:
         annotations:
@@ -111,7 +111,7 @@ spec:
         hostnames:
           - "{{ .Release.Name }}.eudald.gr"
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
         rules:
           - matches:

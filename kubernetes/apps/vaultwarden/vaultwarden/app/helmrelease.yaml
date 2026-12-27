@@ -106,7 +106,7 @@ spec:
           - bitwarden.eudald.gr
           - "{{ .Release.Name }}.eudald.gr"
         parentRefs:
-          - name: envoy-external
+          - name: envoy-internal
             namespace: network
         rules:
           - matches:
