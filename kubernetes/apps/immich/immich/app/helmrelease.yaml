@@ -21,7 +21,7 @@ spec:
         pod:
           resourceClaims:
             - name: gpu
-              resourceClaimTemplateName: immich
+              resourceClaimTemplateName: immich-gpu
         containers:
           app:
             image:
@@ -76,7 +76,7 @@ spec:
         pod:
           resourceClaims:
             - name: gpu
-              resourceClaimTemplateName: immich
+              resourceClaimTemplateName: immich-gpu
         containers:
           app:
             image:
