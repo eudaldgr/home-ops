@@ -57,8 +57,6 @@ spec:
       namespace: default
     - name: romm
       namespace: games
-    - name: hass
-      namespace: home-automation
     - name: immich
       namespace: immich
   customClaims:
