@@ -50,6 +50,7 @@ metadata:
 spec:
   components:
     - ../../../../components/dragonfly
+    - ../../../../components/gpu
   dependsOn:
     - name: dragonfly-operator
       namespace: database
