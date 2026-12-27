@@ -29,4 +29,3 @@ spec:
     kind: ExternalArtifact
     name: actions-runner-controller
   targetNamespace: actions-runner-system
-  wait: false

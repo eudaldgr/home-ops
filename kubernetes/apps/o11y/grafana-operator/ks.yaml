@@ -35,4 +35,3 @@ spec:
     kind: ExternalArtifact
     name: grafana-operator
   targetNamespace: o11y
-  wait: false
