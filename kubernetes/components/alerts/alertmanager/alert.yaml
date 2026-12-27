@@ -1,5 +1,5 @@
 ---
-# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/notification.toolkit.fluxcd.io/alert_v1beta3.json
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/notification.toolkit.fluxcd.io/alert_v1.json
 apiVersion: notification.toolkit.fluxcd.io/v1
 kind: Alert
 metadata:
@@ -9,6 +9,8 @@ spec:
     name: alertmanager
   eventSeverity: error
   eventSources:
+    - kind: ArtifactGenerator
+      name: "*"
     - kind: FluxInstance
       name: "*"
     - kind: GitRepository
@@ -26,4 +28,3 @@ spec:
     - dial.*tcp.*timeout
     - dial.*tcp.*unreachable
     - waiting.*socket
-  suspend: false
