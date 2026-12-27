@@ -29,7 +29,6 @@ spec:
         lbipam.cilium.io/ips: "10.1.42.155"
         external-dns.kubernetes.io/hostname: omada.eudald.gr
         external-dns.kubernetes.io/target: "10.1.42.155"
-        external-dns.kubernetes.io/ttl: "300"
     persistence:
       data:
         enabled: false
