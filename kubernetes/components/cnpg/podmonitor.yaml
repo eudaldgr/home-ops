@@ -5,9 +5,9 @@ kind: PodMonitor
 metadata:
   name: ${APP}-postgres
 spec:
+  podMetricsEndpoints:
+    - port: metrics
   selector:
     matchLabels:
       cnpg.io/cluster: ${APP}-postgres
       cnpg.io/podRole: instance
-  podMetricsEndpoints:
-    - port: metrics

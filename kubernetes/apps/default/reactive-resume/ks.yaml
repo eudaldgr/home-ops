@@ -8,10 +8,10 @@ spec:
   components:
     - ../../../../components/cnpg
   dependsOn:
-    - name: cloudnative-pg-barman-plugin
-      namespace: database
     - name: cloudnative-pg-catalog
-      namespace: database
+      namespace: cnpg-system
+    - name: cloudnative-pg-plugin
+      namespace: cnpg-system
   healthChecks:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster
@@ -59,4 +59,3 @@ spec:
     kind: ExternalArtifact
     name: reactive-resume
   targetNamespace: default
-  wait: false
