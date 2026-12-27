@@ -6,6 +6,7 @@ namespace: o11y
 
 components:
   - ../../components/alerts
+  - ../../components/kopiur/secret
 
 resources:
   - ./namespace.yaml
@@ -13,10 +14,10 @@ resources:
   - ./gatus/ks.yaml
   - ./grafana-operator/ks.yaml
   - ./kromgo/ks.yaml
-  - ./kube-prometheus-stack/ks.yaml
   - ./nut-exporter/ks.yaml
   - ./prometheus-adapter/ks.yaml
+  - ./prometheus-operator-crds/ks.yaml
   - ./silence-operator/ks.yaml
   - ./smartctl-exporter/ks.yaml
   - ./snmp-exporter/ks.yaml
-  - ./victoria-logs/ks.yaml
+  - ./victoria-metrics/ks.yaml

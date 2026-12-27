@@ -1,0 +1,68 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kopiur.home-operations.com/snapshotpolicy_v1alpha1.json
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: vmsingle
+spec:
+  mover:
+    cache:
+      capacity: 5Gi
+      mode: Persistent
+      storageClassName: miroir-slow
+    securityContext:
+      runAsUser: 65534
+      runAsGroup: 65534
+  repository:
+    kind: ClusterRepository
+    name: ds920plus
+  retention:
+    keepLatest: 1
+    keepDaily: 7
+  sources:
+    - pvc:
+        name: vmsingle-victoria-metrics
+      sourcePathOverride: /pvc/vmsingle
+  # Read files again even when size and mtime did not change: a file caught half-written
+  # by the volume snapshot would otherwise stay broken in every later backup
+  upload:
+    forceHashPercent: 100
+  verification:
+    quick:
+      schedule:
+        cron: H 4 * * *
+  volumeSnapshotClassName: csi-ceph-blockpool
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kopiur.home-operations.com/snapshotpolicy_v1alpha1.json
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: vlsingle
+spec:
+  mover:
+    cache:
+      capacity: 5Gi
+      mode: Persistent
+      storageClassName: miroir-slow
+    securityContext:
+      runAsUser: 65534
+      runAsGroup: 65534
+  repository:
+    kind: ClusterRepository
+    name: ds920plus
+  retention:
+    keepLatest: 1
+    keepDaily: 7
+  sources:
+    - pvc:
+        name: vlsingle-victoria-metrics
+      sourcePathOverride: /pvc/vlsingle
+  # Read files again even when size and mtime did not change: a file caught half-written
+  # by the volume snapshot would otherwise stay broken in every later backup
+  upload:
+    forceHashPercent: 100
+  verification:
+    quick:
+      schedule:
+        cron: H 4 * * *
+  volumeSnapshotClassName: csi-ceph-blockpool

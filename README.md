@@ -73,7 +73,7 @@ flux get kustomizations -A
 | Storage          | Rook Ceph on SATA SSDs, Miroir (DRBD) on NVMe, NFS from the ds920plus         |
 | Databases        | CloudNativePG operator, Dragonfly operator                                    |
 | Backups          | Kopiur volume snapshots                                                       |
-| Observability    | kube-prometheus-stack, Grafana operator, VictoriaLogs, Gatus, Kromgo          |
+| Observability    | VictoriaMetrics, VictoriaLogs, Grafana operator, Gatus, Kromgo                |
 | Upgrades         | tuppr (Talos and Kubernetes upgrades), Renovate                               |
 
 ---
