@@ -16,6 +16,7 @@ spec:
     controllers:
       home-assistant:
         type: statefulset
+        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -25,16 +26,6 @@ spec:
               tag: 2026.12.3@sha256:d91ed8a341c85eb2ba9a3df305ebb8d3e906664107a37642d5c987b4f8a126a5
             env:
               TZ: Europe/Madrid
-              HASS_OIDC_CLIENT_ID:
-                valueFrom:
-                  secretKeyRef:
-                    name: hass-oidc
-                    key: client-id
-              HASS_OIDC_CLIENT_SECRET:
-                valueFrom:
-                  secretKeyRef:
-                    name: hass-oidc
-                    key: client-secret
             probes:
               liveness:
                 enabled: true
@@ -49,14 +40,12 @@ spec:
                   httpGet:
                     path: /manifest.json
                     port: &port 8123
-                  periodSeconds: 10
                   timeoutSeconds: 5
                   failureThreshold: 5
               startup:
                 enabled: true
                 spec:
                   failureThreshold: 30
-                  periodSeconds: 10
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -64,11 +53,9 @@ spec:
             resources:
               requests:
                 cpu: 10m
-                memory: 768Mi
               limits:
                 memory: 2Gi
         statefulset:
-          podManagementPolicy: Parallel
           volumeClaimTemplates:
             - name: config
               accessMode: ReadWriteOnce
@@ -78,8 +65,6 @@ spec:
                 apiGroup: kopiur.home-operations.com
                 kind: Restore
                 name: "{{ .Release.Name }}"
-              globalMounts:
-                - path: /config
     defaultPodOptions:
       annotations:
         k8s.v1.cni.cncf.io/networks: |-
@@ -115,8 +100,8 @@ spec:
           gatus.home-operations.com/endpoint: |-
             conditions: ["[STATUS] == 200"]
         hostnames:
-          - hass.eudald.gr
           - "{{ .Release.Name }}.eudald.gr"
+          - hass.eudald.gr
         parentRefs:
           - name: envoy-external
             namespace: network
