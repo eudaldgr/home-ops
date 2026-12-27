@@ -17,3 +17,4 @@ resources:
   - ./qui/ks.yaml
   - ./radarr/ks.yaml
   - ./sonarr/ks.yaml
+  - ./sonarr-import/ks.yaml
