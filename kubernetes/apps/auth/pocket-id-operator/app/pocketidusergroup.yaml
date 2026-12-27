@@ -36,8 +36,6 @@ spec:
       namespace: o11y
     - name: maintainerr
       namespace: media
-    - name: mc-register
-      namespace: games
 ---
 apiVersion: pocketid.internal/v1alpha1
 kind: PocketIDUserGroup
