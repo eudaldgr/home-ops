@@ -6,9 +6,6 @@ metadata:
 spec:
   name: admins
   friendlyName: Admins
-  users:
-    usernames:
-      - admin
   customClaims:
     - key: immich_role
       value: admin
@@ -20,9 +17,6 @@ metadata:
 spec:
   name: home-ops
   friendlyName: Home Ops
-  users:
-    usernames:
-      - eudaldgr
   allowedOIDCClients:
     - name: autobrr
       namespace: downloads
@@ -52,11 +46,6 @@ metadata:
 spec:
   name: family
   friendlyName: Family
-  users:
-    usernames:
-      - eudaldgr
-    userIDs:
-      - e85e261d-ee71-494a-847f-78102c961487
   allowedOIDCClients:
     - name: actual
       namespace: default
