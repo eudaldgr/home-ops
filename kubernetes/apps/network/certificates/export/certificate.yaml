@@ -14,8 +14,4 @@ spec:
     name: letsencrypt-production
   privateKey:
     algorithm: ECDSA
-    size: 256
-    rotationPolicy: Always
   secretName: eudald-gr-tls
-  usages:
-    - digital signature
