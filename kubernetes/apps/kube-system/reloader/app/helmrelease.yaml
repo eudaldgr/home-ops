@@ -19,4 +19,3 @@ spec:
       reloadStrategy: annotations
       podMonitor:
         enabled: true
-        namespace: "{{ .Release.Namespace }}"
