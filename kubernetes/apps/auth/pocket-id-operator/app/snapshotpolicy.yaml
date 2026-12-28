@@ -9,7 +9,7 @@ spec:
     compressor: zstd
   mover:
     cache:
-      capacity: 15Gi
+      capacity: 5Gi
       mode: Persistent
       storageClassName: miroir-slow
     securityContext:
