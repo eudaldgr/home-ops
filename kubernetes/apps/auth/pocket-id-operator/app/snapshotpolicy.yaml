@@ -3,18 +3,18 @@
 apiVersion: kopiur.home-operations.com/v1alpha1
 kind: SnapshotPolicy
 metadata:
-  name: ${APP}
+  name: pocket-id
 spec:
   compression:
     compressor: zstd
   mover:
     cache:
-      capacity: ${KOPIUR_CAPACITY:=5Gi}
+      capacity: 15Gi
       mode: Persistent
       storageClassName: miroir-slow
     securityContext:
-      runAsUser: ${KOPIUR_PUID:=65532}
-      runAsGroup: ${KOPIUR_PGID:=65532}
+      runAsUser: 65532
+      runAsGroup: 65532
   repository:
     kind: ClusterRepository
     name: ds920plus
@@ -25,13 +25,13 @@ spec:
     keepWeekly: 4
   sources:
     - pvc:
-        name: ${APP}
+        name: pocket-id
   # Read files again even when size and mtime did not change: a file caught half-written
   # by the volume snapshot would otherwise stay broken in every later backup
   upload:
-    forceHashPercent: ${KOPIUR_FORCE_HASH_PERCENT:=100}
+    forceHashPercent: 100
   verification:
     quick:
       schedule:
         cron: H 3 * * *
-  volumeSnapshotClassName: ${KOPIUR_SNAPSHOTCLASS:=csi-ceph-blockpool}
+  volumeSnapshotClassName: csi-ceph-blockpool

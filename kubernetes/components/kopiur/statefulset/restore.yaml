@@ -5,16 +5,16 @@ kind: Restore
 metadata:
   name: ${APP}
 spec:
-  # Same identity as the SnapshotPolicy mover: a non-root restore writes files as the mover UID
   mover:
+    podSecurityContext:
+      fsGroup: ${KOPIUR_PGID:=1000}
     securityContext:
-      runAsUser: ${KOPIUR_PUID:=65532}
-      runAsGroup: ${KOPIUR_PGID:=65532}
+      runAsUser: ${KOPIUR_PUID:=1000}
+      runAsGroup: ${KOPIUR_PGID:=1000}
   policy:
     onMissingSnapshot: Continue
   source:
     fromPolicy:
       name: ${APP}
-      offset: 0
   target:
     populator: {}

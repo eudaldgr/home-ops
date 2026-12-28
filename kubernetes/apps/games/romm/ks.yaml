@@ -51,6 +51,8 @@ spec:
     substitute:
       APP: romm
       KOPIUR_CAPACITY: 10Gi
+      KOPIUR_PGID: "65532"
+      KOPIUR_PUID: "65532"
       SSO_CALLBACK: /api/oauth/openid
   prune: true
   sourceRef:

@@ -8,3 +8,7 @@ resources:
   - ./networkpolicy.yaml
   - ./pocketidoidcclient.yaml
   - ./pocketidusergroup.yaml
+  - ./pvc.yaml
+  - ./restore.yaml
+  - ./snapshotpolicy.yaml
+  - ./snapshotschedule.yaml

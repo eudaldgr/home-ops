@@ -5,13 +5,8 @@ kind: Kustomization
 metadata:
   name: configarr
 spec:
-  components:
-    - ../../../../components/kopiur/backup
   interval: 1h
   path: ./kubernetes/apps/downloads/configarr/app
-  postBuild:
-    substitute:
-      APP: configarr
   prune: true
   sourceRef:
     kind: ExternalArtifact

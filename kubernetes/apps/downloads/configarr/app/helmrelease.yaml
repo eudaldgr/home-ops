@@ -71,7 +71,7 @@ spec:
         globalMounts:
           - path: /configarr/etc
       data:
-        existingClaim: "{{ .Release.Name }}"
+        type: emptyDir
         globalMounts:
           - path: /configarr/var
       run:

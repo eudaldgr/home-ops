@@ -3,9 +3,9 @@
 apiVersion: kopiur.home-operations.com/v1alpha1
 kind: SnapshotSchedule
 metadata:
-  name: ${APP}
+  name: pocket-id
 spec:
   policyRef:
-    name: ${APP}
+    name: pocket-id
   schedule:
     cron: H * * * *

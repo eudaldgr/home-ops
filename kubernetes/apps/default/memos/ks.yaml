@@ -14,6 +14,8 @@ spec:
     substitute:
       APP: memos
       KOPIUR_CAPACITY: 2Gi
+      KOPIUR_PGID: "65532"
+      KOPIUR_PUID: "65532"
       SSO_CALLBACK: /auth/callback
   prune: true
   sourceRef:

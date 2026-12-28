@@ -17,6 +17,8 @@ spec:
       KOPIUR_CAPACITY: 50Gi
       # 15 GB: a full read every hour is too much, 5% covers nearly every file in a few days
       KOPIUR_FORCE_HASH_PERCENT: "5"
+      KOPIUR_PGID: "65532"
+      KOPIUR_PUID: "65532"
   prune: true
   sourceRef:
     kind: ExternalArtifact

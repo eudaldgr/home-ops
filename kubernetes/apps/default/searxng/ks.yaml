@@ -7,7 +7,6 @@ metadata:
 spec:
   components:
     - ../../../../components/dragonfly
-    - ../../../../components/kopiur/backup
   dependsOn:
     - name: dragonfly-operator
       namespace: database
@@ -16,9 +15,6 @@ spec:
   postBuild:
     substitute:
       APP: searxng
-      KOPIUR_CAPACITY: 1Gi
-      KOPIUR_PUID: "977"
-      KOPIUR_PGID: "977"
   prune: true
   sourceRef:
     kind: ExternalArtifact
