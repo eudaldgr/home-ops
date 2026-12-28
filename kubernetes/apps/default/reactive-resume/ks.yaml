@@ -49,7 +49,6 @@ spec:
   postBuild:
     substitute:
       APP: reactive-resume
-      KOPIUR_CAPACITY: 2Gi
       KOPIUR_PGID: "1000"
       KOPIUR_PUID: "1000"
       SSO_APP: resume

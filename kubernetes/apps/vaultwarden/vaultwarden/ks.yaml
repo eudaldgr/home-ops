@@ -12,7 +12,6 @@ spec:
   postBuild:
     substitute:
       APP: vaultwarden
-      KOPIUR_CAPACITY: 10Gi
       KOPIUR_PGID: "65532"
       KOPIUR_PUID: "65532"
   prune: true

@@ -17,7 +17,6 @@ spec:
   postBuild:
     substitute:
       APP: paperless
-      KOPIUR_CAPACITY: 10Gi
       KOPIUR_PGID: "1000"
       KOPIUR_PUID: "1000"
       SSO_CALLBACK: /accounts/oidc/pocketid/login/callback/

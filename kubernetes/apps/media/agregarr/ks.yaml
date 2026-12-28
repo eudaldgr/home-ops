@@ -12,7 +12,6 @@ spec:
   postBuild:
     substitute:
       APP: agregarr
-      KOPIUR_CAPACITY: 2Gi
       KOPIUR_PUID: "1000"
       KOPIUR_PGID: "1000"
   prune: true

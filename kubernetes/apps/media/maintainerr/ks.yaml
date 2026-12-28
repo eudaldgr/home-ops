@@ -13,7 +13,6 @@ spec:
   postBuild:
     substitute:
       APP: maintainerr
-      KOPIUR_CAPACITY: 1Gi
       KOPIUR_PGID: "65532"
       KOPIUR_PUID: "65532"
   prune: true
