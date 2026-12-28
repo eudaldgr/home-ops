@@ -6,7 +6,7 @@ metadata:
   name: omada
 spec:
   components:
-    - ../../../../components/kopiur/backup
+    - ../../../../components/kopiur/statefulset
   dependsOn:
     - name: certificates-import
   interval: 1h
@@ -14,7 +14,6 @@ spec:
   postBuild:
     substitute:
       APP: omada
-      KOPIUR_CAPACITY: 2Gi
       KOPIUR_PGID: "508"
       KOPIUR_PUID: "508"
   prune: true
@@ -22,4 +21,3 @@ spec:
     kind: ExternalArtifact
     name: omada
   targetNamespace: network
-  wait: false

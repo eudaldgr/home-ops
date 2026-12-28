@@ -1,5 +1,5 @@
 ---
-# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
@@ -8,90 +8,135 @@ spec:
   chart:
     kind: OCIRepository
     spec:
-      url: oci://registry-1.docker.io/mbentley/omada-controller-helm
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
       ref:
-        tag: 1.9.0
+        tag: 5.5.1
   interval: 1h
+  # A new version can take long to convert the database
   timeout: 20m
   values:
-    fullnameOverride: omada
-    image:
-      pullPolicy: IfNotPresent
-    config:
-      rootless: true
-      timezone: Europe/Madrid
-      showServerLogs: true
-      showMongoDBLogs: false
-      tlsSecretName: eudald-gr-tls
+    controllers:
+      omada:
+        type: statefulset
+        annotations:
+          reloader.stakater.com/auto: "true"
+        pod:
+          # MongoDB needs time to close its files
+          terminationGracePeriodSeconds: 60
+        containers:
+          app:
+            image:
+              repository: docker.io/mbentley/omada-controller
+              tag: 6.4.0.53@sha256:94fbc92d763a997f5012e9779fd588368143d78feb558361ce4adc323aad3db1
+            env:
+              ROOTLESS: "true"
+              TZ: Europe/Madrid
+            probes:
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/info
+                    port: &port 8043
+                    scheme: HTTPS
+                  periodSeconds: 15
+                  timeoutSeconds: 10
+                  failureThreshold: 3
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/info
+                    port: *port
+                    scheme: HTTPS
+                  periodSeconds: 30
+                  timeoutSeconds: 10
+                  failureThreshold: 60
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities: { drop: ["ALL"] }
+            resources:
+              requests:
+                cpu: 100m
+                memory: 2Gi
+              limits:
+                cpu: 750m
+                memory: 3Gi
+        statefulset:
+          podManagementPolicy: Parallel
+          volumeClaimTemplates:
+            - name: config
+              accessMode: ReadWriteOnce
+              size: 5Gi
+              storageClass: ceph-block
+              dataSourceRef:
+                apiGroup: kopiur.home-operations.com
+                kind: Restore
+                name: "{{ .Release.Name }}"
+              globalMounts:
+                - path: /opt/tplink/EAPController/data
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 508
+        runAsGroup: 508
+        fsGroup: 508
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
     service:
-      type: LoadBalancer
-      annotations:
-        lbipam.cilium.io/ips: "10.1.42.155"
-        external-dns.kubernetes.io/hostname: omada.eudald.gr
-        external-dns.kubernetes.io/target: "10.1.42.155"
+      app:
+        type: LoadBalancer
+        annotations:
+          external-dns.kubernetes.io/hostname: omada.eudald.gr
+          external-dns.kubernetes.io/target: 10.1.42.155
+          lbipam.cilium.io/ips: 10.1.42.155
+        externalTrafficPolicy: Local
+        ports:
+          https:
+            port: 443
+            targetPort: *port
+          manage-https:
+            port: *port
+          manage-http:
+            port: 8088
+          portal-https:
+            port: 8843
+          upgrade-eshttps:
+            port: 8044
+          app-discovery:
+            port: 27001
+            protocol: UDP
+          udp-discovery:
+            port: 29810
+            protocol: UDP
+          udp-management:
+            port: 19810
+            protocol: UDP
+          manager-v1:
+            port: 29811
+          adopt-v1:
+            port: 29812
+          upgrade-v1:
+            port: 29813
+          manager-v2:
+            port: 29814
+          transfer-v2:
+            port: 29815
+          rtty:
+            port: 29816
+          device-monitor:
+            port: 29817
     persistence:
-      data:
-        enabled: false
       logs:
-        enabled: false
-      extraVolumes:
-        - name: data
-          persistentVolumeClaim:
-            claimName: omada
-        - name: logs
-          emptyDir: {}
-      extraVolumeMounts:
-        - name: data
-          mountPath: /opt/tplink/EAPController/data
-        - name: logs
-          mountPath: /opt/tplink/EAPController/logs
-    resources:
-      requests:
-        cpu: 100m
-        memory: 2Gi
-      limits:
-        cpu: 750m
-        memory: 3Gi
-    startupProbe:
-      httpGet:
-        path: /api/info
-        port: manage-https
-        scheme: HTTPS
-      failureThreshold: 60
-      periodSeconds: 30
-    readinessProbe:
-      httpGet:
-        path: /api/info
-        port: manage-https
-        scheme: HTTPS
-      initialDelaySeconds: 60
-      periodSeconds: 15
-      timeoutSeconds: 10
-      failureThreshold: 3
-  postRenderers:
-    - kustomize:
-        patches:
-          - patch: |
-              apiVersion: apps/v1
-              kind: StatefulSet
-              metadata:
-                name: omada
-                annotations:
-                  secret.reloader.stakater.com/reload: eudald-gr-tls
-              spec:
-                template:
-                  spec:
-                    # MongoDB needs time to close its files
-                    terminationGracePeriodSeconds: 60
-          - patch: |
-              apiVersion: v1
-              kind: Service
-              metadata:
-                name: omada
-              spec:
-                externalTrafficPolicy: Local
-                ports:
-                  - name: https
-                    port: 443
-                    protocol: TCP
-                    targetPort: manage-https
+        type: emptyDir
+        globalMounts:
+          - path: /opt/tplink/EAPController/logs
+      tls:
+        type: secret
+        name: eudald-gr-tls
+        globalMounts:
+          - path: /cert
+            readOnly: true
