@@ -1,0 +1,86 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ollama
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.5.1
+  interval: 1h
+  values:
+    controllers:
+      ollama:
+        initContainers:
+          # Downloads the model once; later starts find it on the disk
+          model:
+            image: &image
+              repository: docker.io/ollama/ollama
+              tag: 0.40.26@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5
+            command: ["/bin/sh", "-ec"]
+            args:
+              - |
+                ollama serve &
+                until ollama list >/dev/null 2>&1; do sleep 1; done
+                ollama show "$MODEL" >/dev/null 2>&1 || ollama pull "$MODEL"
+            env:
+              HOME: &dataDir /data
+              MODEL: gemma4:e2b
+            resources: &resources
+              requests:
+                cpu: 10m
+                memory: 256Mi
+              limits:
+                memory: 8Gi
+            securityContext: &securityContext
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
+        containers:
+          app:
+            image: *image
+            env:
+              HOME: *dataDir
+            probes:
+              liveness:
+                enabled: true
+              readiness:
+                enabled: true
+            resources: *resources
+            securityContext: *securityContext
+    defaultPodOptions:
+      # k8s-2 has only four cores and the model uses four threads
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: NotIn
+                    values: ["k8s-2"]
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+    service:
+      app:
+        ports:
+          http:
+            port: 11434
+    persistence:
+      # A shared volume, so another node can use it while the failed one still holds it
+      data:
+        type: persistentVolumeClaim
+        accessMode: ReadWriteMany
+        size: 20Gi
+        storageClass: ceph-filesystem
+        globalMounts:
+          - path: *dataDir
+      tmp:
+        type: emptyDir

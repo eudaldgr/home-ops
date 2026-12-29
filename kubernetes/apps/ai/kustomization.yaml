@@ -10,3 +10,4 @@ components:
 resources:
   - ./namespace.yaml
   - ./home-assistant-mcp/ks.yaml
+  - ./ollama/ks.yaml

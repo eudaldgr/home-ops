@@ -41,6 +41,17 @@ spec:
               # eng and spa ship with the image, cat is installed at startup
               PAPERLESS_OCR_LANGUAGES: cat
               PAPERLESS_OCR_LANGUAGE: cat+spa+eng
+              PAPERLESS_AI_ENABLED: true
+              PAPERLESS_AI_LLM_BACKEND: ollama
+              PAPERLESS_AI_LLM_ENDPOINT: http://ollama.ai.svc.cluster.local:11434
+              PAPERLESS_AI_LLM_MODEL: gemma4:e2b
+              PAPERLESS_AI_LLM_OUTPUT_LANGUAGE: ca-es
+              # Four threads, because the model almost stops when every core is busy
+              PAPERLESS_AI_LLM_EXTRA_PARAMS: '{"num_thread": 4, "num_predict": 1000, "temperature": 0}'
+              # The model runs on the CPU, so a document can take some minutes
+              PAPERLESS_AI_LLM_REQUEST_TIMEOUT: 900
+              # Word, Excel and email files, read by the tika and gotenberg containers below
+              PAPERLESS_TIKA_ENABLED: true
               PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect
               # Expanded by the kubelet into PAPERLESS_SOCIALACCOUNT_PROVIDERS (sorted before it)
               OIDC_CLIENT_ID:
@@ -76,6 +87,40 @@ spec:
                 memory: 512Mi
               limits:
                 memory: 4Gi
+          gotenberg:
+            image:
+              repository: docker.io/gotenberg/gotenberg
+              tag: 8.38@sha256:aa552cc115db488e0f0bcb07446aac13071ad51505b642c84bb894500907b42b
+            args:
+              - gotenberg
+              - --chromium-disable-javascript=true
+              - --chromium-allow-list=^file:///tmp/.*
+            resources:
+              requests:
+                cpu: 10m
+                memory: 128Mi
+              limits:
+                memory: 1Gi
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: 1001
+              allowPrivilegeEscalation: false
+              capabilities: { drop: ["ALL"] }
+          tika:
+            image:
+              repository: docker.io/apache/tika
+              tag: 3.3.1.0@sha256:90b7fa1dc018434075fce9e1d9b88b1e3d0ea6979d0cf86e116c79a8073ae973
+            resources:
+              requests:
+                cpu: 10m
+                memory: 256Mi
+              limits:
+                memory: 1Gi
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: 35002
+              allowPrivilegeEscalation: false
+              capabilities: { drop: ["ALL"] }
         statefulset:
           podManagementPolicy: Parallel
           volumeClaimTemplates:
@@ -87,8 +132,9 @@ spec:
                 apiGroup: kopiur.home-operations.com
                 kind: Restore
                 name: "{{ .Release.Name }}"
-              globalMounts:
-                - path: /data
+              advancedMounts:
+                app:
+                  - path: /data
     service:
       app:
         ports:
