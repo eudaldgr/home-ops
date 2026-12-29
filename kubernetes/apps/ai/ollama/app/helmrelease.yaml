@@ -16,7 +16,9 @@ spec:
     controllers:
       ollama:
         initContainers:
-          # Downloads the model once; later starts find it on the disk
+          # Downloads the model once; later starts find it on the disk.
+          # Paperless cannot turn off the thinking of the model, which makes it much slower,
+          # so gemma4-direct is the same model without that option
           model:
             image: &image
               repository: docker.io/ollama/ollama
@@ -26,10 +28,11 @@ spec:
               - |
                 ollama serve &
                 until ollama list >/dev/null 2>&1; do sleep 1; done
-                ollama show "$MODEL" >/dev/null 2>&1 || ollama pull "$MODEL"
+                ollama show gemma4:e2b >/dev/null 2>&1 || ollama pull gemma4:e2b
+                printf 'FROM gemma4:e2b\nPARSER passthrough\n' > /tmp/Modelfile
+                ollama create gemma4-direct -f /tmp/Modelfile
             env:
               HOME: &dataDir /data
-              MODEL: gemma4:e2b
             resources: &resources
               requests:
                 cpu: 10m

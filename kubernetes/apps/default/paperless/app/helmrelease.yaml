@@ -44,11 +44,11 @@ spec:
               PAPERLESS_AI_ENABLED: true
               PAPERLESS_AI_LLM_BACKEND: ollama
               PAPERLESS_AI_LLM_ENDPOINT: http://ollama.ai.svc.cluster.local:11434
-              PAPERLESS_AI_LLM_MODEL: gemma4:e2b
+              PAPERLESS_AI_LLM_MODEL: gemma4-direct
               PAPERLESS_AI_LLM_OUTPUT_LANGUAGE: ca-es
               # Four threads, because the model almost stops when every core is busy
               PAPERLESS_AI_LLM_EXTRA_PARAMS: '{"num_thread": 4, "num_predict": 1000, "temperature": 0}'
-              # The model runs on the CPU, so a document can take some minutes
+              # The first document after a pause also waits for the model to load
               PAPERLESS_AI_LLM_REQUEST_TIMEOUT: 900
               # Word, Excel and email files, read by the tika and gotenberg containers below
               PAPERLESS_TIKA_ENABLED: true
