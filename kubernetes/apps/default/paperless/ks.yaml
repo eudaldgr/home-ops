@@ -17,6 +17,7 @@ spec:
   postBuild:
     substitute:
       APP: paperless
+      DRAGONFLY_LUA_FLAGS: allow-undeclared-keys
       KOPIUR_PGID: "1000"
       KOPIUR_PUID: "1000"
       SSO_CALLBACK: /accounts/oidc/pocketid/login/callback/
