@@ -32,6 +32,7 @@ spec:
             env:
               TZ: Europe/Madrid
               PYTHONUNBUFFERED: "1"
+              ALERTMANAGER_URL: http://vmalertmanager-victoria-metrics.o11y.svc.cluster.local:9093
               SONARR_URL: http://sonarr.downloads.svc.cluster.local
               SONARR_API_KEY:
                 valueFrom:
